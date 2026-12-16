@@ -1,0 +1,11 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C49803
+ncitCode: C49803
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C49803
+categories:
+  - Surgeries
+  - Procedures
+  - Surgical Procedures
+shortName: Cardiovascular Surgical Procedure
+definition: A surgical procedure in the heart and/or great vessels.

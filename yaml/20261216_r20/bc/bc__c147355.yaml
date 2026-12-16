@@ -1,0 +1,44 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C147355
+ncitCode: C147355
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C147355
+parentConceptId: C64848
+categories:
+  - Laboratory Tests
+  - Chemistry Tests
+  - Hemoglobin Measurements
+shortName: Carboxyhemoglobin to Total Hemoglobin Ratio Measurement
+resultScales:
+  - Quantitative
+definition: The determination of the ratio of carboxyhemoglobin compared to total hemoglobin present in a sample. The measurement may be expressed as a ratio or percentage.
+dataElementConcepts:
+  - conceptId: C25709
+    ncitCode: C25709
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C25709
+    shortName: Unit of Measure
+    dataType: string
+    exampleSet:
+      - "%"
+      - "Fraction of 1"
+      - "mmol/mol"
+  - conceptId: C70713
+    ncitCode: C70713
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70713
+    shortName: Biospecimen Type
+    dataType: string
+    exampleSet:
+      - "Blood"
+      - "Arterial Blood"
+      - "Venous Blood"
+      - "Capillary Blood"
+  - conceptId: C82515
+    ncitCode: C82515
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82515
+    shortName: Collection Date Time
+    dataType: datetime
+  - conceptId: C70856
+    ncitCode: C70856
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70856
+    shortName: Observation Result
+    dataType: decimal

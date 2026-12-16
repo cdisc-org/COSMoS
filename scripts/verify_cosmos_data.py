@@ -7,32 +7,32 @@ import argparse
 load_dotenv()
 
 PROD_DATA = {
-    "bc_latest_package_date": "2026-11-02",
-    "bc_packages": 19,
-    "bc_biomedicalconcepts": 1588,
-    "bc_categories": 478,
-    "bc_latest_package_biomedicalconcepts": 140,
-    "sdtm_latest_package_date": "2026-11-02",
-    "sdtm_packages": 17,
-    "sdtm_datasetspecializations": 1641,
+    "bc_latest_package_date": "2026-12-16",
+    "bc_packages": 20,
+    "bc_biomedicalconcepts": 1593,
+    "bc_categories": 483,
+    "bc_latest_package_biomedicalconcepts": 134,
+    "sdtm_latest_package_date": "2026-12-16",
+    "sdtm_packages": 18,
+    "sdtm_datasetspecializations": 1644,
     "sdtm_domains": 41,
-    "sdtm_latest_package_datasetspecializations": 230,
+    "sdtm_latest_package_datasetspecializations": 205,
 }
 
 
 # Expected values in the dev environment. Dev only holds a subset of the published
 # packages, so package-history-based counts differ from prod.
 DEV_DATA = {
-    "bc_latest_package_date": "2026-11-02",
-    "bc_packages": 19,
-    "bc_biomedicalconcepts": 1588,
-    "bc_categories": 478,
-    "bc_latest_package_biomedicalconcepts": 140,
-    "sdtm_latest_package_date": "2026-11-02",
-    "sdtm_packages": 17,
-    "sdtm_datasetspecializations": 1641,
+    "bc_latest_package_date": "2026-12-16",
+    "bc_packages": 20,
+    "bc_biomedicalconcepts": 1593,
+    "bc_categories": 483,
+    "bc_latest_package_biomedicalconcepts": 134,
+    "sdtm_latest_package_date": "2026-12-16",
+    "sdtm_packages": 18,
+    "sdtm_datasetspecializations": 1644,
     "sdtm_domains": 41,
-    "sdtm_latest_package_datasetspecializations": 230,
+    "sdtm_latest_package_datasetspecializations": 205,
 }
 
 RESPONSE_DATA = {"prod": PROD_DATA, "dev": DEV_DATA}

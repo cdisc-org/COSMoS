@@ -1,0 +1,30 @@
+# Release 19 (package 19): SDTM dataset specializations. One job per sheet in curation/package19/ that holds
+# SDTM specializations (the BC_* sheets are in utilities/manifests/bc/20261028_r19.yaml).
+release: "20261216_r20"
+domain: sdtm
+package: "20261216"
+override_package_date: "2026-12-16"
+out_folder: yaml/20261216_r20/sdtm
+check_relationships: true
+# Subset codelists: a variable row may name a subset of a CT codelist in its `subset_codelist` column
+# (e.g. only some of the terms in a larger codelist). The converter looks that name up in the sheet below,
+# joins the matching terms into the variable's value list, writes `subsetCodelist:` in the YAML, and flags
+# a mismatch if the row's own value_list disagrees. Every subset name used in the package 19 sheets exists
+# in this sheet, as in r18, so the same source is kept. Package 19 has no subset sheet of its own.
+subsets_source:
+  file: curation/package06/BC_Package_R6_LZZT.xlsx
+  range: "Subset Codelist Example"
+jobs:
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release_PKD.xlsx
+    range: SDTM_MISC_Edits
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: SDTM_LB_Edits
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: SDTM_DM_Edits
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: SDTM_JIRA
+    type: ""
+  

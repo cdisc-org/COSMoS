@@ -1,0 +1,83 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C90384
+ncitCode: C90384
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C90384
+parentConceptId: C19706
+categories:
+  - Dietary Practices
+  - Meal Data
+shortName: Food Consumption
+resultScales:
+  - Nominal
+definition: A measurement of a subject's nutritional intake.
+dataElementConcepts:
+  - conceptId: C162140
+    ncitCode: C162140
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C162140
+    shortName: Meal Data Name
+    dataType: string
+  - conceptId: C25372
+    ncitCode: C25372
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C25372
+    shortName: Category
+    dataType: string
+    exampleSet:
+      - "Y"
+      - "N"
+  - conceptId: C25692
+    ncitCode: C25692
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C25692
+    shortName: Subcategory
+    dataType: string
+  - conceptId: C82510
+    ncitCode: C82510
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82510
+    shortName: Pre-specified
+    dataType: boolean
+    exampleSet:
+      - "Y"
+      - "N"
+  - conceptId: C127786
+    ncitCode: C127786
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C127786
+    shortName: Occurrence Indicator
+    dataType: boolean
+    exampleSet:
+      - "Y"
+      - "N"
+  - conceptId: C82517
+    ncitCode: C82517
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82517
+    shortName: Observation Start Date Time
+    dataType: datetime
+  - conceptId: C82516
+    ncitCode: C82516
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82516
+    shortName: Observation End Date Time
+    dataType: datetime
+  - conceptId: C25488
+    ncitCode: C25488
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C25488
+    shortName: Dose
+    dataType: decimal
+  - conceptId: C166259
+    ncitCode: C166259
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C166259
+    shortName: Dose Unit of Measure
+    dataType: string
+  - conceptId: C162265
+    ncitCode: C162265
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C162265
+    shortName: Disease Milestone Instance Name
+    dataType: string
+  - conceptId: C227319
+    ncitCode: C227319
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C227319
+    shortName: Disease Milestone Instance Date and Time
+    dataType: datetime
+  - conceptId: C162266
+    ncitCode: C162266
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C162266
+    shortName: Temporal Relation to Milestone Instance
+    dataType: string
