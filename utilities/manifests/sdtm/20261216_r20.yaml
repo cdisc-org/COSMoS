@@ -1,5 +1,5 @@
-# Release 19 (package 19): SDTM dataset specializations. One job per sheet in curation/package19/ that holds
-# SDTM specializations (the BC_* sheets are in utilities/manifests/bc/20261028_r19.yaml).
+# Release 20 (package 20): SDTM dataset specializations. One job per sheet in curation/package20/ that holds
+# SDTM specializations (the BC_* sheets are in utilities/manifests/bc/20261216_r20.yaml).
 release: "20261216_r20"
 domain: sdtm
 package: "20261216"
