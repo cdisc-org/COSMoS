@@ -1,0 +1,50 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C74783
+ncitCode: C74783
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C74783
+parentConceptId: C75385
+categories:
+  - Laboratory Tests
+  - Chemistry Tests
+  - Hormone Measurements
+shortName: Follicle Stimulating Hormone Measurement
+synonyms:
+  - FSH
+  - Follicle Stimulating Hormone
+resultScales:
+  - Quantitative
+definition: The determination of the amount of follicle stimulating hormone present in a sample.
+dataElementConcepts:
+  - conceptId: C70856
+    ncitCode: C70856
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70856
+    shortName: Observation Result
+    dataType: string
+  - conceptId: C67375
+    ncitCode: C67375
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C67375
+    shortName: Unit of Arbitrary Substance Concentration
+    dataType: string
+    exampleSet:
+      - "mU/L"
+      - "mIU/L"
+      - "IU/L"
+      - "IU/dL"
+  - conceptId: C70713
+    ncitCode: C70713
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70713
+    shortName: Biospecimen Type
+    dataType: string
+    exampleSet:
+      - "Plasma"
+  - conceptId: C93566
+    ncitCode: C93566
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C93566
+    shortName: Fasting Status Indicator
+    dataType: boolean
+  - conceptId: C82515
+    ncitCode: C82515
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82515
+    shortName: Collection Date Time
+    dataType: datetime

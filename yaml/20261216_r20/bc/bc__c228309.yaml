@@ -1,0 +1,57 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C228309
+ncitCode: C228309
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C228309
+parentConceptId: C124598
+categories:
+  - Musculoskeletal Finding
+shortName: Bone Age Estimation
+synonyms:
+  - BONEAEST
+  - Skeletal Age
+  - Skeletal Maturity
+resultScales:
+  - Quantitative
+definition: An estimated assessment of the skeletal maturity of the organism.
+dataElementConcepts:
+  - conceptId: C82535
+    ncitCode: C82535
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82535
+    shortName: Test Method
+    dataType: string
+    exampleSet:
+      - "Greulich and Pyle"
+      - "Tanner-Whitehouse"
+      - "Fels Method"
+  - conceptId: C25185
+    ncitCode: C25185
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C25185
+    shortName: Laterality
+    dataType: string
+    exampleSet:
+      - "Right"
+      - "Left"
+  - conceptId: C13717
+    ncitCode: C13717
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C13717
+    shortName: Anatomic Site
+    dataType: string
+  - conceptId: C50400
+    ncitCode: C50400
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C50400
+    shortName: Age Unit
+    dataType: string
+    exampleSet:
+      - "Years"
+      - "Months"
+  - conceptId: C70856
+    ncitCode: C70856
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70856
+    shortName: Observation Result
+    dataType: decimal
+  - conceptId: C82515
+    ncitCode: C82515
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82515
+    shortName: Collection Date Time
+    dataType: datetime

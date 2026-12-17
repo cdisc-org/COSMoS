@@ -1,0 +1,20 @@
+# Release 20 (package 20): Biomedical Concepts. One job per sheet in curation/package20/ that holds
+# Biomedical Concepts.
+release: "20261216_r20"
+domain: bc
+package: "20261216"
+override_package_date: "2026-12-16"
+out_folder: yaml/20261216_r20/bc
+jobs:
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release_PKD.xlsx
+    range: BC_PKD_Edits
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: BC_LB_Edits
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: BC_JIRA
+    type: ""
+  - excel_file: curation/package20/R20_BC_DSS_Maintenance_Release.xlsx
+    range: BC_PR
+    type: ""

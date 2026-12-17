@@ -1,0 +1,49 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C201227
+ncitCode: C201227
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C201227
+parentConceptId: C67208
+categories:
+  - Laboratory Tests
+  - Hematology Tests
+  - Erythrocyte Counts
+  - Blood Cell Count Ratio Measurements
+shortName: Microcyte to Erythrocyte Ratio Measurement
+synonyms:
+  - Microcyte/Erythrocyte
+  - MICRORBC
+resultScales:
+  - Quantitative
+definition: The determination of the ratio of microcytes compared to erythrocytes present in a sample. The measurement may be expressed as a ratio or percentage.
+dataElementConcepts:
+  - conceptId: C93566
+    ncitCode: C93566
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C93566
+    shortName: Fasting Status Indicator
+    dataType: boolean
+  - conceptId: C70713
+    ncitCode: C70713
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70713
+    shortName: Biospecimen Type
+    dataType: string
+    exampleSet:
+      - "Blood"
+  - conceptId: C82515
+    ncitCode: C82515
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C82515
+    shortName: Collection Date Time
+    dataType: datetime
+  - conceptId: C48574
+    ncitCode: C48574
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C48574
+    shortName: Unit of Fraction
+    dataType: string
+    exampleSet:
+      - "%"
+      - "Fraction of 1"
+  - conceptId: C70856
+    ncitCode: C70856
+    href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C70856
+    shortName: Observation Result
+    dataType: decimal

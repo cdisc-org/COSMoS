@@ -1,0 +1,11 @@
+packageDate: "2026-12-16"
+packageType: bc
+conceptId: C75387
+ncitCode: C75387
+href: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C75387
+categories:
+  - Laboratory Tests
+  - Chemistry Tests
+  - Hormone Measurements
+shortName: Human Chorionic Gonadotropin Measurement
+definition: A laboratory test to detect the amount of human chorionic gonadotropin in a biospecimen.
