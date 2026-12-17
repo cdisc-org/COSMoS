@@ -251,26 +251,37 @@ components:
       in: path
       name: package
       required: true
-      description: Biomedical Concept Package Identifier
+      description: >-
+        Biomedical Concept package date in YYYY-MM-DD format: 2022-10-26. Published packages are
+        listed by GET /mdr/bc/packages.
       schema:
         type: string
-        example: 2022-10-26
+        default: "2022-10-26"
+      example: "2022-10-26"
     bcBiomedicalConcept:
       in: path
       name: biomedicalconcept
       required: true
-      description: Biomedical Concept Identifier
+      description: >-
+        Biomedical Concept identifier, the NCI Thesaurus C-code with an uppercase C: C49676, not
+        c49676. The concepts in a package are listed by
+        GET /mdr/bc/packages/{package}/biomedicalconcepts.
       schema:
         type: string
-        example: C49676
+        default: C49676
+      example: C49676
     bcDataElementConcept:
       in: path
       name: dataelementconcept
       required: true
-      description: Data Element Concept Identifier
+      description: >-
+        Data Element Concept identifier, the NCI Thesaurus C-code with an uppercase C: C73688, not
+        c73688. The data element concepts of a Biomedical Concept are listed in its
+        dataElementConcepts.
       schema:
         type: string
-        example: C73688
+        default: C73688
+      example: C73688
 
 # SDTM Dataset Specialization Parameters
 
@@ -278,35 +289,49 @@ components:
       in: path
       name: package
       required: true
-      description: SDTM Dataset Specialization Package Identifier
+      description: >-
+        SDTM Dataset Specialization package date in YYYY-MM-DD format: 2022-10-26. Published
+        packages are listed by GET /mdr/specializations/sdtm/packages.
       schema:
         type: string
-        example: 2022-10-26
+        default: "2022-10-26"
+      example: "2022-10-26"
     sdtmDatasetSpecialization:
       in: path
       name: datasetspecialization
       required: true
-      description: SDTM Dataset Specialization Identifier
+      description: >-
+        SDTM Dataset Specialization identifier in uppercase, with underscores kept: SYSBP,
+        LDIAM_RECIST1_1. The specializations in a package are listed by
+        GET /mdr/specializations/sdtm/packages/{package}/datasetspecializations.
       schema:
         type: string
-        example: SYSBP
+        default: SYSBP
+      example: SYSBP
     sdtmDatasetSpecializationVariable:
       in: path
       name: variable
       required: true
-      description: SDTM Dataset Specialization Variable Identifier
+      description: >-
+        SDTM variable name in uppercase: VSSTRESU, not vsstresu. The variables of a dataset
+        specialization are listed in its variables.
       schema:
         type: string
-        example: VSSTRESU
+        default: VSSTRESU
+      example: VSSTRESU
 
 # Dataset Specialization Parameters
     bcBiomedicalConceptQuery:
       in: query
       name: biomedicalconcept
-      description: Biomedical Concept Identifier
+      description: >-
+        Biomedical Concept identifier, the NCI Thesaurus C-code with an uppercase C: C25298, not
+        c25298. Returns the dataset specializations that specialize this concept. Concepts are
+        listed by GET /mdr/bc/biomedicalconcepts.
       schema:
         type: string
-        example: C25298
+        default: C25298
+      example: C25298
 
 # Responses
 
