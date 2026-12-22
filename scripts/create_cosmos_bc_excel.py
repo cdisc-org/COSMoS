@@ -187,11 +187,9 @@ def create_bc_hierarchy(df, headers_bc_hierarchy):
         ]))
     ).reset_index(name='bc_data_elements')
 
-    # Add a column that counts the number of non-empty dec_id per bc_id,
-    # excluding rows where all dec_id values are empty
-    df_new = df
-    df_new['count_dec'] = 1 * (pd.notna(df['dec_id']) & (df['dec_id'] != ''))
-    dec_id_counts = df_new.groupby('bc_id')['count_dec'].sum().reset_index(name='dec_n')
+    # Count the number of non-empty dec_id per bc_id, without modifying the caller's df
+    has_dec = df['dec_id'].notna() & (df['dec_id'] != '')
+    dec_id_counts = has_dec.groupby(df['bc_id']).sum().reset_index(name='dec_n')
 
     # Merge the count data with data_elements
     data_elements = pd.merge(data_elements, dec_id_counts, on='bc_id', how='left')
