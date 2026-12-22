@@ -1,56 +1,89 @@
-import os
+"""
+Release manifests under utilities/manifests/ are temporary, so these tests write their own
+rather than loading one from there.
+"""
 
-from cosmoslib.manifest import load_manifest
+import yaml
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MANIFESTS_DIR = os.path.join(REPO_ROOT, "utilities", "manifests")
+from cosmoslib.manifest import find_manifests, load_manifest
+
+SUBSETS_SOURCE = {"file": "curation/subsets.xlsx", "range": "Subsets"}
 
 
-def test_bc_r18_manifest_matches_transcribed_sas_block():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "bc", "20260714_r18.yaml"))
-    assert manifest.release == "20260714_r18"
-    assert manifest.domain == "bc"
-    assert len(manifest.jobs) == 6
+def _load(tmp_path, **overrides):
+    data = {
+        "release": "20990101_r99",
+        "domain": "sdtm",
+        "out_folder": "yaml/20990101_r99/sdtm",
+        "jobs": [{"excel_file": "curation/one.xlsx", "range": "ONE"}],
+    }
+    data.update(overrides)
+    path = tmp_path / "manifest.yaml"
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    return load_manifest(str(path))
 
-    job = manifest.jobs[0]
-    assert job.excel_file == "curation/package18/R18_BC_DSS_BrCa_TAUG.xlsx"
-    assert job.range == "BC_BrCa"
+
+def test_manifest_defaults_apply_to_every_job(tmp_path):
+    manifest = _load(
+        tmp_path,
+        package="20990101",
+        override_package_date="2099-01-01",
+        subsets_source=SUBSETS_SOURCE,
+        check_relationships=False,
+        jobs=[
+            {"excel_file": "curation/one.xlsx", "range": "ONE", "type": ""},
+            {"excel_file": "curation/two.xlsx", "range": "TWO", "type": "is"},
+        ],
+    )
+    assert manifest.release == "20990101_r99"
+    assert manifest.domain == "sdtm"
+    assert [(job.excel_file, job.range, job.type) for job in manifest.jobs] == [
+        ("curation/one.xlsx", "ONE", ""),
+        ("curation/two.xlsx", "TWO", "is"),
+    ]
+    for job in manifest.jobs:
+        assert job.package == "20990101"
+        assert job.override_package_date == "2099-01-01"
+        assert job.out_folder == "yaml/20990101_r99/sdtm"
+        assert job.subsets_source == SUBSETS_SOURCE
+        assert job.check_relationships is False
+
+
+def test_optional_job_settings_have_fallbacks(tmp_path):
+    job = _load(tmp_path).jobs[0]
     assert job.type == ""
-    assert job.package == "20260714"
-    assert job.override_package_date == "2026-07-14"
-    assert job.out_folder == "yaml/20260714_r18/bc"
-
-    sc_job = manifest.jobs[-1]
-    assert sc_job.type == "sc"
-    assert sc_job.range == "BC_SC"
-
-
-def test_sdtm_r18_manifest_carries_subsets_source_and_check_relationships():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "sdtm", "20260714_r18.yaml"))
-    assert len(manifest.jobs) == 6
-    for job in manifest.jobs:
-        assert job.check_relationships is True
-        assert job.subsets_source == {
-            "file": "curation/package06/BC_Package_R6_LZZT.xlsx",
-            "range": "Subset Codelist Example",
-        }
-    assert manifest.jobs[0].range == "SDTM_IS"
-    assert manifest.jobs[0].type == "is"
+    assert job.package == ""
+    assert job.override_package_date == ""
+    assert job.select is None
+    assert job.subsets_source is None
+    assert job.check_relationships is True
+    assert job.debug is False
 
 
-def test_crf_draft_manifest_fixes_folder_typo():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "crf", "20260630_draft.yaml"))
-    assert len(manifest.jobs) == 1
-    job = manifest.jobs[0]
-    # SAS source targets yaml/20260630_draft2/crf (an approved-fix typo); the manifest
-    # records the corrected, standard yaml/<folder>/crf path instead.
-    assert job.out_folder == "yaml/20260630_draft/crf"
+def test_job_level_override_wins_over_manifest_default(tmp_path):
+    manifest = _load(
+        tmp_path,
+        check_relationships=True,
+        jobs=[
+            {
+                "excel_file": "curation/one.xlsx",
+                "range": "ONE",
+                "out_folder": "yaml/other/sdtm",
+                "check_relationships": False,
+            },
+            {"excel_file": "curation/two.xlsx", "range": "TWO"},
+        ],
+    )
+    overridden, default = manifest.jobs
+    assert overridden.out_folder == "yaml/other/sdtm"
+    assert overridden.check_relationships is False
+    assert default.out_folder == "yaml/20990101_r99/sdtm"
+    assert default.check_relationships is True
 
 
-def test_job_level_override_wins_over_manifest_default():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "bc", "dht_test.yaml"))
-    assert len(manifest.jobs) == 4
-    types = [job.type for job in manifest.jobs]
-    assert types == ["di", "sleep", "mk", "hr"]
-    for job in manifest.jobs:
-        assert job.out_folder == "yaml/dht_test/bc"
+def test_find_manifests_returns_sorted_yaml_for_one_domain(tmp_path):
+    for name in ("bc/b.yaml", "bc/a.yaml", "bc/notes.txt", "sdtm/c.yaml"):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
+    assert find_manifests(str(tmp_path), "bc") == [str(tmp_path / "bc" / "a.yaml"), str(tmp_path / "bc" / "b.yaml")]

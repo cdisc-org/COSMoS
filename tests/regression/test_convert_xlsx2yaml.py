@@ -4,6 +4,9 @@ and diff the result against YAML already published under yaml/20260714_r18/. Non
 fields these converters write to YAML depend on a live NCI EVS lookup (see
 cosmoslib/bc_converter.py's module docstring) - only the issues log would differ - so these
 tests run against a stub ncievs client with no network access at all.
+
+The conversion jobs are defined here rather than loaded from utilities/manifests/, because
+release manifests are temporary.
 """
 
 import os
@@ -15,12 +18,11 @@ from cosmoslib.bc_converter import convert_bc_job
 from cosmoslib.crf_converter import convert_crf_job
 from cosmoslib.enums import build_enum_index
 from cosmoslib.issues import IssueLog
-from cosmoslib.manifest import load_manifest
+from cosmoslib.manifest import ManifestJob
 from cosmoslib.sdtm_converter import convert_sdtm_job
 from cosmoslib.templates import BC_ISSUE_ID_COLUMNS, CRF_ISSUE_ID_COLUMNS, SDTM_ISSUE_ID_COLUMNS
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MANIFESTS_DIR = os.path.join(REPO_ROOT, "utilities", "manifests")
 MODEL_DIR = os.path.join(REPO_ROOT, "model")
 GOLDEN_BC_DIR = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "bc")
 GOLDEN_SDTM_DIR = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "sdtm")
@@ -88,42 +90,66 @@ class _StubRelationsIndex:
         return True
 
 
-def _bc_pasi_fredriksson_job():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "bc", "20260714_r18.yaml"))
-    jobs = [job for job in manifest.jobs if job.range == "BC_PASI_FREDRIKSSON"]
-    assert len(jobs) == 1
-    return jobs[0]
+def _r18_job(workbook, sheet, out_folder, **settings):
+    return ManifestJob({
+        "excel_file": os.path.join(REPO_ROOT, "curation", "package18", workbook),
+        "range": sheet,
+        "package": "20260714",
+        "override_package_date": "2026-07-14",
+        "out_folder": str(out_folder),
+        **settings,
+    })
 
 
-def _sdtm_brca_taug_job():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "sdtm", "20260714_r18.yaml"))
-    jobs = [job for job in manifest.jobs if os.path.basename(job.excel_file) == "R18_BC_DSS_BrCa_TAUG.xlsx"]
-    assert len(jobs) == 1
-    job = jobs[0]
-    job.subsets_source = dict(job.subsets_source)
-    job.subsets_source["file"] = os.path.join(REPO_ROOT, job.subsets_source["file"])
-    return job
+def _r18_sdtm_job(workbook, sheet, out_folder):
+    subsets_source = {
+        "file": os.path.join(REPO_ROOT, "curation", "package06", "BC_Package_R6_LZZT.xlsx"),
+        "range": "Subset Codelist Example",
+    }
+    return _r18_job(workbook, sheet, out_folder, subsets_source=subsets_source, check_relationships=True)
 
 
-def _crf_draft_job():
-    return load_manifest(os.path.join(MANIFESTS_DIR, "crf", "20260731_draft.yaml"))
+# (workbook in curation/draft/crf/, sheet, type) for the 20260731 CRF draft
+_CRF_DRAFT_SOURCES = [
+    ("CRF_AE.xlsx", "CRF_AE", "ae"),
+    ("CRF_CM.xlsx", "CRF_CM", "cm"),
+    ("CRF_DM.xlsx", "CRF_DM", "dm"),
+    ("CRF_DS.xlsx", "CRF_DS", "ds"),
+    ("CRF_EC.xlsx", "CRF_EC", "ec"),
+    ("CRF_EG_Local.xlsx", "CRF_EG", "eg"),
+    ("CRF_IE.xlsx", "CRF_IE", "ie"),
+    ("CRF_LB.xlsx", "CRF_LB", "lb"),
+    ("CRF_MB.xlsx", "CRF_MB", "mb"),
+    ("CRF_MH.xlsx", "CRF_MH", "mh"),
+    ("CRF_PR.xlsx", "CRF_PR", "pr"),
+    ("CRF_PR_RS_RadioTherapy.xlsx", "CRF_PR_RS", "pr_rs"),
+    ("CRF_SC.xlsx", "CRF_SC", "sc"),
+    ("CRF_SU.xlsx", "CRF_SU", "su"),
+    ("CRF_VS.xlsx", "CRF_VS", "vs"),
+    ("CRF_QRS_6MWT.xlsx", "CRF_QRS_6MWT", "6mwt"),
+    ("CRF_QRS_ADAS_COG.xlsx", "CRF_ADAS-COG", "adas"),
+    ("CRF_QRS_EQ5D-5L.xlsx", "CRF_QRS_EQ5D-5L", "eq5d"),
+    ("CRF_QRS_TTS.xlsx", "CRF_QRS_TTS", "tts"),
+]
 
 
-def _sdtm_pasi_fredriksson_job():
-    manifest = load_manifest(os.path.join(MANIFESTS_DIR, "sdtm", "20260714_r18.yaml"))
-    jobs = [job for job in manifest.jobs if job.range == "SDTM_PASI_FREDRIKSSON"]
-    assert len(jobs) == 1
-    job = jobs[0]
-    job.subsets_source = dict(job.subsets_source)
-    job.subsets_source["file"] = os.path.join(REPO_ROOT, job.subsets_source["file"])
-    return job
+def _crf_draft_jobs(out_folder):
+    return [
+        ManifestJob({
+            "excel_file": os.path.join(REPO_ROOT, "curation", "draft", "crf", workbook),
+            "range": sheet,
+            "type": crf_type,
+            "package": "20260731",
+            "override_package_date": "2026-07-31",
+            "out_folder": str(out_folder),
+        })
+        for workbook, sheet, crf_type in _CRF_DRAFT_SOURCES
+    ]
 
 
 @pytest.mark.golden
 def test_bc_pasi_fredriksson_matches_published_yaml(tmp_path):
-    job = _bc_pasi_fredriksson_job()
-    job.excel_file = os.path.join(REPO_ROOT, job.excel_file)
-    job.out_folder = str(tmp_path)
+    job = _r18_job("R18_BC_PASI_FREDRIKSSON.xlsx", "BC_PASI_FREDRIKSSON", tmp_path)
 
     enum_index = build_enum_index(SCHEMA_PATHS)
     issue_log = IssueLog(BC_ISSUE_ID_COLUMNS)
@@ -147,9 +173,7 @@ def test_bc_pasi_fredriksson_matches_published_yaml(tmp_path):
 
 @pytest.mark.golden
 def test_sdtm_pasi_fredriksson_matches_published_yaml(tmp_path):
-    job = _sdtm_pasi_fredriksson_job()
-    job.excel_file = os.path.join(REPO_ROOT, job.excel_file)
-    job.out_folder = str(tmp_path)
+    job = _r18_sdtm_job("R18_BC_PASI_FREDRIKSSON.xlsx", "SDTM_PASI_FREDRIKSSON", tmp_path)
 
     enum_index = build_enum_index(SCHEMA_PATHS)
     issue_log = IssueLog(SDTM_ISSUE_ID_COLUMNS)
@@ -180,9 +204,7 @@ def test_sdtm_brca_taug_matches_published_yaml(tmp_path):
     # This workbook's SDTM_BrCa sheet carries ~5,500 leftover hyperlinks on EMPTY cells (including a few
     # inside the real table, e.g. J120). SAS reads them as blank; the port must too, or AJCCV7_AJCC101-105
     # and RADIATIONCANCER gain dataElementConceptId/codelist values the curators never entered.
-    job = _sdtm_brca_taug_job()
-    job.excel_file = os.path.join(REPO_ROOT, job.excel_file)
-    job.out_folder = str(tmp_path)
+    job = _r18_sdtm_job("R18_BC_DSS_BrCa_TAUG.xlsx", "SDTM_BrCa", tmp_path)
 
     enum_index = build_enum_index(SCHEMA_PATHS)
     issue_log = IssueLog(SDTM_ISSUE_ID_COLUMNS)
@@ -218,14 +240,10 @@ _STALE_GOLDEN_CRF = {
 @pytest.mark.golden
 def test_crf_draft_matches_published_yaml(tmp_path):
     # Lower-confidence fixture (per plans/port-sas-utilities-to-python.md): the only CRF package
-    # published anywhere in yaml/. Runs every per-domain workbook job in the manifest.
-    manifest = _crf_draft_job()
-
+    # published anywhere in yaml/. Runs every per-domain workbook in the package.
     issue_log = IssueLog(CRF_ISSUE_ID_COLUMNS)
     written = []
-    for job in manifest.jobs:
-        job.excel_file = os.path.join(REPO_ROOT, job.excel_file)
-        job.out_folder = str(tmp_path)
+    for job in _crf_draft_jobs(tmp_path):
         written.extend(convert_crf_job(job, _StubCodelistIndex(), issue_log))
 
     generated_names = {os.path.basename(path) for path in written}
