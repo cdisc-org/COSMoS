@@ -1,12 +1,12 @@
 """
 Golden-file regression tests: run the Python converters against a real curation workbook
-and diff the result against YAML already published under yaml/20260714_r18/. None of the
+and diff the result against the YAML published for it (release 20260714_r18). None of the
 fields these converters write to YAML depend on a live NCI EVS lookup (see
 cosmoslib/bc_converter.py's module docstring) - only the issues log would differ - so these
 tests run against a stub ncievs client with no network access at all.
 
-The conversion jobs are defined here rather than loaded from utilities/manifests/, because
-release manifests are temporary.
+Release manifests, curation workbooks and release YAML are all temporary in this repo, so the
+jobs are defined here and the workbooks and expected YAML are frozen copies in tests/fixtures/.
 """
 
 import os
@@ -24,9 +24,11 @@ from cosmoslib.templates import BC_ISSUE_ID_COLUMNS, CRF_ISSUE_ID_COLUMNS, SDTM_
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODEL_DIR = os.path.join(REPO_ROOT, "model")
-GOLDEN_BC_DIR = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "bc")
-GOLDEN_SDTM_DIR = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "sdtm")
-GOLDEN_CRF_DIR = os.path.join(REPO_ROOT, "yaml", "20260731_draft", "crf")
+FIXTURES_DIR = os.path.join(REPO_ROOT, "tests", "fixtures")
+WORKBOOKS_DIR = os.path.join(FIXTURES_DIR, "workbooks")
+GOLDEN_BC_DIR = os.path.join(FIXTURES_DIR, "expected", "bc")
+GOLDEN_SDTM_DIR = os.path.join(FIXTURES_DIR, "expected", "sdtm")
+GOLDEN_CRF_DIR = os.path.join(FIXTURES_DIR, "expected", "crf")
 
 SCHEMA_PATHS = [
     os.path.join(MODEL_DIR, "cosmos_bc_model.yaml"),
@@ -92,7 +94,7 @@ class _StubRelationsIndex:
 
 def _r18_job(workbook, sheet, out_folder, **settings):
     return ManifestJob({
-        "excel_file": os.path.join(REPO_ROOT, "curation", "package18", workbook),
+        "excel_file": os.path.join(WORKBOOKS_DIR, workbook),
         "range": sheet,
         "package": "20260714",
         "override_package_date": "2026-07-14",
@@ -103,13 +105,13 @@ def _r18_job(workbook, sheet, out_folder, **settings):
 
 def _r18_sdtm_job(workbook, sheet, out_folder):
     subsets_source = {
-        "file": os.path.join(REPO_ROOT, "curation", "package06", "BC_Package_R6_LZZT.xlsx"),
+        "file": os.path.join(WORKBOOKS_DIR, "BC_Package_R6_LZZT.xlsx"),
         "range": "Subset Codelist Example",
     }
     return _r18_job(workbook, sheet, out_folder, subsets_source=subsets_source, check_relationships=True)
 
 
-# (workbook in curation/draft/crf/, sheet, type) for the 20260731 CRF draft
+# (workbook in tests/fixtures/workbooks/crf/, sheet, type) for the 20260731 CRF draft
 _CRF_DRAFT_SOURCES = [
     ("CRF_AE.xlsx", "CRF_AE", "ae"),
     ("CRF_CM.xlsx", "CRF_CM", "cm"),
@@ -136,7 +138,7 @@ _CRF_DRAFT_SOURCES = [
 def _crf_draft_jobs(out_folder):
     return [
         ManifestJob({
-            "excel_file": os.path.join(REPO_ROOT, "curation", "draft", "crf", workbook),
+            "excel_file": os.path.join(WORKBOOKS_DIR, "crf", workbook),
             "range": sheet,
             "type": crf_type,
             "package": "20260731",
@@ -227,7 +229,7 @@ def test_sdtm_brca_taug_matches_published_yaml(tmp_path):
 # The published radiotherapy YAML was generated from an earlier revision of
 # CRF_PR_RS_RadioTherapy.xlsx than the one committed alongside it (the workbook carries
 # dec_id/sdtm_annotation values the YAML lacks, and the YAML carries significantDigits and an
-# sdtmDatasetSpecializationId the workbook lacks). Regenerate these via SAS to retire this list.
+# sdtmDatasetSpecializationId the workbook lacks).
 _STALE_GOLDEN_CRF = {
     "crf_pr_prior_rad_therapy_yes_no_indicator.yaml",
     "crf_pr_priorradtherapy.yaml",
@@ -239,8 +241,8 @@ _STALE_GOLDEN_CRF = {
 
 @pytest.mark.golden
 def test_crf_draft_matches_published_yaml(tmp_path):
-    # Lower-confidence fixture (per plans/port-sas-utilities-to-python.md): the only CRF package
-    # published anywhere in yaml/. Runs every per-domain workbook in the package.
+    # Lower-confidence fixture (per plans/port-sas-utilities-to-python.md): the 20260731
+    # CRF draft. Runs every per-domain workbook in the package.
     issue_log = IssueLog(CRF_ISSUE_ID_COLUMNS)
     written = []
     for job in _crf_draft_jobs(tmp_path):

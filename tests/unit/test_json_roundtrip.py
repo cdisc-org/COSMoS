@@ -8,7 +8,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 
 
 def test_bc_rows_from_json_round_trips_a_real_published_bc(tmp_path):
-    path = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "bc", "bc__c191040.yaml")
+    path = os.path.join(REPO_ROOT, "tests", "fixtures", "expected", "bc", "bc__c191040.yaml")
     with open(path, "r", encoding="utf-8") as fh:
         bc_json = yaml.safe_load(fh)
 
@@ -49,7 +49,7 @@ def test_bc_rows_from_json_uses_links_when_present():
 
 
 def test_sdtm_rows_from_json_round_trips_a_real_published_specialization():
-    path = os.path.join(REPO_ROOT, "yaml", "20260714_r18", "sdtm", "sdtm_pasi03headscaling.yaml")
+    path = os.path.join(REPO_ROOT, "tests", "fixtures", "expected", "sdtm", "sdtm_pasi03headscaling.yaml")
     with open(path, "r", encoding="utf-8") as fh:
         sdtm_json = yaml.safe_load(fh)
 

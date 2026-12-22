@@ -1,29 +1,43 @@
 import os
 
+from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Font
+
 from cosmoslib.excel_reader import read_named_range
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
-def test_sheet_lookup_is_case_insensitive():
-    # utilities/manifests/bc/20260714_r18.yaml's BC_SURROGATES job differs in case from the
-    # actual "BC_Surrogates" sheet in this workbook - PROC IMPORT resolves that on Windows,
-    # so read_named_range must too.
-    path = os.path.join(REPO_ROOT, "curation", "package18", "R18_BC_Surrogates.xlsx")
+def test_sheet_lookup_is_case_insensitive(tmp_path):
+    # A job's range can differ in case from the actual sheet name - PROC IMPORT resolves that on
+    # Windows, so read_named_range must too.
+    path = str(tmp_path / "case.xlsx")
+    workbook = Workbook()
+    workbook.active.title = "BC_Surrogates"
+    workbook.active.append(["bc_id"])
+    workbook.active.append(["C100"])
+    workbook.save(path)
+
     df = read_named_range(path, "BC_SURROGATES$")
-    assert len(df) > 0
-    assert "bc_id" in df.columns
+    assert list(df["bc_id"]) == ["C100"]
 
 
-def test_blank_header_columns_are_dropped_not_kept_as_duplicates():
-    # R18_BC_SDTM_SC.xlsx's "SDTM_SC" sheet has ~400 trailing blank-header columns from
-    # openpyxl's used-range detection - these must not survive as duplicate "" columns,
-    # which would break pd.concat/merge across sheets.
-    path = os.path.join(REPO_ROOT, "curation", "package18", "R18_BC_SDTM_SC.xlsx")
+def test_blank_header_columns_are_dropped_not_kept_as_duplicates(tmp_path):
+    # Formatted-but-empty trailing columns are part of the sheet's used range - these must not
+    # survive as duplicate "" columns, which would break pd.concat/merge across sheets.
+    path = str(tmp_path / "blank_headers.xlsx")
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "SDTM_SC"
+    sheet.append(["vlm_group_id", "domain"])
+    sheet.append(["G1", "SC"])
+    for column in range(3, 10):
+        sheet.cell(row=1, column=column).font = Font(bold=True)
+    workbook.save(path)
+    assert load_workbook(path)["SDTM_SC"].max_column == 9
+
     df = read_named_range(path, "SDTM_SC$")
-    assert "" not in df.columns
-    assert not df.columns.duplicated().any()
-    assert "vlm_group_id" in df.columns
+    assert list(df.columns) == ["vlm_group_id", "domain", "_tab_", "_excel_file_", "_record_"]
 
 
 def _workbook_with_hyperlink_on_empty_cell(path):
@@ -33,8 +47,6 @@ def _workbook_with_hyperlink_on_empty_cell(path):
     the sheet XML."""
     import re
     import zipfile
-
-    from openpyxl import Workbook
 
     workbook = Workbook()
     sheet = workbook.active
@@ -85,8 +97,6 @@ def test_hyperlink_on_empty_cell_stays_blank(tmp_path):
 
 
 def test_rows_shorter_than_header_are_padded(tmp_path):
-    from openpyxl import Workbook
-
     path = str(tmp_path / "short_rows.xlsx")
     workbook = Workbook()
     sheet = workbook.active
@@ -103,7 +113,7 @@ def test_rows_shorter_than_header_are_padded(tmp_path):
 def test_r18_brca_workbook_has_no_phantom_url_cells():
     # R18_BC_DSS_BrCa_TAUG.xlsx's SDTM_BrCa sheet ends at row 139 but carries ~5,500 leftover hyperlinks on
     # empty cells, e.g. J120 (AJCCV7_AJCC105 / RSTEST dec_id), which Excel and SAS read as blank.
-    path = os.path.join(REPO_ROOT, "curation", "package18", "R18_BC_DSS_BrCa_TAUG.xlsx")
+    path = os.path.join(REPO_ROOT, "tests", "fixtures", "workbooks", "R18_BC_DSS_BrCa_TAUG.xlsx")
     df = read_named_range(path, "SDTM_BrCa$")
 
     assert len(df) < 200  # the real table; before the fix hyperlinks on empty cells extended it to 2,509 rows
