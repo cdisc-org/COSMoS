@@ -175,7 +175,7 @@ def get_hierarchy_path(df, bc_id, visited=None):
 
 
 def create_bc_hierarchy(df, headers_bc_hierarchy):
-    df_base = df[['short_name', 'bc_id', 'parent_bc_id',
+    df_base = df[['short_name', 'bc_id', 'ncit_code', 'parent_bc_id',
                   'bc_categories', 'synonyms', 'result_scales', 'definition']].drop_duplicates()
 
     # Process data elements
@@ -356,7 +356,7 @@ def main():
     HEADERS_BC = HEADERS_BC_CORE + HEADERS_BC_DEC
 
     HEADERS_BC_HIERARCHY = [
-        'bc_short_name', 'bc_id', 'bc_short_name_id', 'parent_bc_id',
+        'bc_short_name', 'ncit_code', 'bc_id', 'bc_short_name_id', 'parent_bc_id',
         'bc_categories', 'bc_synonyms', 'result_scales', 'bc_definition',
         'bc_hierarchy_level', 'bc_hierarchy_full', 'dec_n'
     ]
