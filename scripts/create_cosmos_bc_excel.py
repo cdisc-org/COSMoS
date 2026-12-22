@@ -356,7 +356,7 @@ def main():
     HEADERS_BC = HEADERS_BC_CORE + HEADERS_BC_DEC
 
     HEADERS_BC_HIERARCHY = [
-        'bc_short_name', 'ncit_code', 'bc_id', 'bc_short_name_id', 'parent_bc_id',
+        'bc_short_name', 'bc_id', 'ncit_code', 'bc_short_name_id', 'parent_bc_id',
         'bc_categories', 'bc_synonyms', 'result_scales', 'bc_definition',
         'bc_hierarchy_level', 'bc_hierarchy_full', 'dec_n'
     ]
